@@ -1,0 +1,70 @@
+
+// Step 1: Create Quiz Questions Array
+const quizQuestions = [
+    {
+        question: "What is the capital of India?",
+        answer: "new delhi"
+    },
+    {
+        question: "Which language is used to style a website?",
+        answer: "css"
+    },
+    {
+        question: "What does HTML stand for?",
+        answer: "hypertext markup language"
+    },
+    {
+        question: "What is 10 + 20?",
+        answer: "30"
+    },
+    {
+        question: "Which language makes websites interactive?",
+        answer: "javascript"
+    }
+];
+
+// Step 2: Function to Run Quiz
+function runQuiz() {
+
+    // Step 3: Initialize Score
+    let score = 0;
+
+    // Step 4: Loop Through Questions
+    for (let i = 0; i < quizQuestions.length; i++) {
+
+        // Step 5: Take User Input
+        let userAnswer = prompt(quizQuestions[i].question);
+
+        // Handle Cancel
+        if (userAnswer === null) {
+            alert("Quiz Cancelled!");
+            return;
+        }
+
+        // Step 6: Normalize Input
+        userAnswer = userAnswer.toLowerCase().trim();
+
+        // Step 7: Check Answer
+        if (userAnswer === quizQuestions[i].answer) {
+
+            alert("Correct Answer! Well Done!");
+            score++;
+
+        } else {
+
+            alert(
+                "Wrong Answer!\nCorrect Answer: " +
+                quizQuestions[i].answer
+            );
+        }
+    }
+
+    // Step 8: Display Final Score
+    alert(
+        "Quiz Completed!\nYour Final Score: " +
+        score + " / " + quizQuestions.length
+    );
+}
+
+// Step 9: Start Quiz
+runQuiz();
